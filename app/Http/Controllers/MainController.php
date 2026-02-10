@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class MainController extends Controller
@@ -36,9 +37,28 @@ class MainController extends Controller
 
     public function create()
     {
-        if (Auth::user()->can('create', Post::class))
+        // if (Auth::user()->can('create', Post::class))
+        //     echo 'User can create post';
+        // else
+        //     echo 'User is not allowed to create post';
+
+        // -----------------------------------------------
+
+        // $response = Gate::inspect('create', Post::class);
+
+        // if ($response->allowed())
+        //     echo 'User can create post';
+
+        // echo $response->message();
+
+        // -----------------------------------------------
+
+        $response = Gate::inspect('create', Post::class);
+        if ($response->allowed())
             echo 'User can create post';
-        else
-            echo 'User is not allowed to create post';
+        else {
+            if ($response->status() === 403)
+                abort(403, $response->message());
+        }
     }
 }

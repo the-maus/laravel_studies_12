@@ -30,23 +30,30 @@ class PostPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user)
     {
-        // Log::info($user->role !== 'visitor');
-        // return $user->role !== 'visitor';
+        // // Log::info($user->role !== 'visitor');
+        // // return $user->role !== 'visitor';
 
-        // checking permissions on database (more reliable) (v1)
-        // return $user->permissions()->where('permission', 'create_post')->exists();
+        // // checking permissions on database (more reliable) (v1)
+        // // return $user->permissions()->where('permission', 'create_post')->exists();
 
-        // checking permissions on database (more reliable) (v2)
-        return $user->permissions->contains('permission', 'create_post');
+        // // checking permissions on database (more reliable) (v2)
+        // return $user->permissions->contains('permission', 'create_post');
 
-        // checking permissions using data from session (more performance)
-        // foreach(Auth::user()->permissions as $permission) {
-        //     if($permission['permission'] === 'create_post');
-        // }
+        // // checking permissions using data from session (more performance)
+        // // foreach(Auth::user()->permissions as $permission) {
+        // //     if($permission['permission'] === 'create_post');
+        // // }
 
-        // return false;
+        // // return false;
+
+        // -------------------------------------------------------------------------------
+
+        if ($user->permissions->contains('permission', 'create_post'))
+            return Response::allow();
+        else
+            return Response::denyWithStatus(403, 'You don\'t have permission to perform this action.');
     }
 
     /**
