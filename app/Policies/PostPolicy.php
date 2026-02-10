@@ -11,6 +11,14 @@ use Illuminate\Support\Facades\Log;
 // class created using the command: php artisan make:policy PostPolicy --model=Post
 class PostPolicy
 {
+    public function before(User $user)
+    {
+        if ($user->name === 'SUPER')
+            return true;
+
+        return null;
+    }
+
     /**
      * Determine whether the user can view any models.
      */
