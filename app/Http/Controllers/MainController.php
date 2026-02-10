@@ -33,4 +33,12 @@ class MainController extends Controller
         else
             echo 'User is not allowed to delete post';
     }
+
+    public function create()
+    {
+        if (Auth::user()->can('create', Post::class))
+            echo 'User can create post';
+        else
+            echo 'User is not allowed to create post';
+    }
 }

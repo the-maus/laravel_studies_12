@@ -14,6 +14,8 @@ Route::middleware('auth')->group(function(){
     Route::get('/home', [MainController::class, 'index'])->name('home');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    Route::get('post-create', [MainController::class, 'create'])->name('post_create');
+
     Route::get('/post-update/{id}', [MainController::class, 'update'])->name('post_update');
     Route::get('/post-delete/{id}', [MainController::class, 'delete'])->name('post_delete');
 });

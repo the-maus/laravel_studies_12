@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Log;
 
 // class created using the command: php artisan make:policy PostPolicy --model=Post
 class PostPolicy
@@ -30,7 +31,8 @@ class PostPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+        Log::info($user->role !== 'visitor');
+        return $user->role !== 'visitor';
     }
 
     /**
