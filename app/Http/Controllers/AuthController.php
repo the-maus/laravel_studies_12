@@ -10,7 +10,7 @@ class AuthController extends Controller
 {
     public function loginUser($id)
     {
-        $user = User::find($id);
+        $user = User::with('permissions')->find($id);
         Auth::login($user);
         return redirect()->route('home');
     }

@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 // class created using the command: php artisan make:policy PostPolicy --model=Post
@@ -31,8 +32,21 @@ class PostPolicy
      */
     public function create(User $user): bool
     {
-        Log::info($user->role !== 'visitor');
-        return $user->role !== 'visitor';
+        // Log::info($user->role !== 'visitor');
+        // return $user->role !== 'visitor';
+
+        // checking permissions on database (more reliable) (v1)
+        // return $user->permissions()->where('permission', 'create_post')->exists();
+
+        // checking permissions on database (more reliable) (v2)
+        return $user->permissions->contains('permission', 'create_post');
+
+        // checking permissions using data from session (more performance)
+        // foreach(Auth::user()->permissions as $permission) {
+        //     if($permission['permission'] === 'create_post');
+        // }
+
+        // return false;
     }
 
     /**
@@ -40,7 +54,8 @@ class PostPolicy
      */
     public function update(User $user, Post $post): bool
     {
-        return $user->id === $post->user_id;
+        // return $user->id === $post->user_id;
+        return $user->permissions->contains('permission', 'update_post');
     }
 
     /**
@@ -48,7 +63,8 @@ class PostPolicy
      */
     public function delete(User $user, Post $post): bool
     {
-        return $user->role === 'admin';
+        // return $user->role === 'admin';
+        return $user->permissions->contains('permission', 'delete_post');
     }
 
     /**
